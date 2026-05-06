@@ -1,0 +1,32 @@
+DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+</head>
+<body>
+ 
+  <button onclick="runPython()">Run Python</button>
+  <p id="output"></p>
+ 
+  <script>
+    let pyodide;
+ 
+    async function init() {
+      pyodide = await loadPyodide();
+    }
+ 
+    async function runPython() {
+      const result = pyodide.runPython(`
+def hello():
+    return "Hello World from Python!"
+ 
+hello()
+      `);
+      document.getElementById('output').textContent = result;
+    }
+ 
+    init();
+  </script>
+ 
+</body>
+</html>
